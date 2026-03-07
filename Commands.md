@@ -12,6 +12,7 @@ For the full command reference with examples, see the [documentation site](https
 | **Bookmarks** | `bookmarks create`, `bookmarks delete`, `bookmarks get` |
 | **Social** | `follow`, `unfollow`, `follows`, `followers`, `block`, `unblock`, `blocks`, `mute` |
 | **Discovery** | `search`, `search-users` |
+| **Direct Messages** | `dm list`, `dm read`, `dm send`, `dm delete`, `dm accept`, `dm mark-read`, `dm mute`, `dm unmute` |
 | **Account** | `profile`, `profile-update`, `session`, `notifs`, `invite-codes`, `app-password`, `report`, `mod-list` |
 | **Utilities** | `completions` |
 
