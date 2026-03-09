@@ -7,14 +7,43 @@ For the full command reference with examples, see the [documentation site](https
 | Category | Commands |
 |----------|----------|
 | **Feed** | `timeline` / `tl`, `stream`, `thread` |
-| **Posting** | `post`, `reply`, `quote`, `delete` |
+| **Posting** | `post`, `reply`, `quote`, `create-thread`, `delete` |
+| **Drafts** | `drafts list` / `ls`, `drafts show`, `drafts send`, `drafts delete` / `rm` |
 | **Engagement** | `like`, `likes`, `repost`, `reposts` |
 | **Bookmarks** | `bookmarks create`, `bookmarks delete`, `bookmarks get` |
 | **Social** | `follow`, `unfollow`, `follows`, `followers`, `block`, `unblock`, `blocks`, `mute` |
 | **Discovery** | `search`, `search-users` |
-| **Direct Messages** | `dm list`, `dm read`, `dm send`, `dm delete`, `dm accept`, `dm mark-read`, `dm mute`, `dm unmute` |
 | **Account** | `profile`, `profile-update`, `session`, `notifs`, `invite-codes`, `app-password`, `report`, `mod-list` |
 | **Utilities** | `completions` |
+
+## Threads
+
+The `create-thread` command splits long text into a thread at sentence boundaries.
+
+```bash
+bsky create-thread "Your long text..."
+bsky create-thread --stdin < essay.txt
+bsky create-thread "Text..." --thread-label    # 🧵 1/N labels
+bsky create-thread "Text..." --draft           # save without posting
+bsky create-thread "Text..." --no-preview      # skip interactive preview
+```
+
+Features:
+- Splits at sentence > clause > word boundaries
+- Interactive preview with edit/delete/confirm
+- Partial failure recovery (remaining posts saved as draft)
+- Media distribution across posts
+
+## Drafts
+
+Drafts are saved locally when posting fails or when `--draft` is used. Network drafts are offered for automatic sync next time you're online.
+
+```bash
+bsky drafts list
+bsky drafts show <id>
+bsky drafts send <id>
+bsky drafts delete <id>
+```
 
 ## Global flags
 

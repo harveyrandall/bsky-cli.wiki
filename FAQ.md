@@ -38,6 +38,34 @@ bsky stream --pattern "keyword"
 bsky stream --pattern "rust|go" --pattern-flags "gi"
 ```
 
+## How do I post a thread?
+
+Use `create-thread` with long text. It splits at sentence boundaries and chains posts as replies:
+
+```bash
+bsky create-thread "Your long text that exceeds 300 characters..."
+bsky create-thread --stdin < essay.txt
+```
+
+Add `--thread-label` for 🧵 1/N labels, `--no-preview` to skip the interactive preview, or `--draft` to save without posting.
+
+## What happens if posting fails mid-thread?
+
+The remaining posts are saved as a draft with the reply chain intact. Use `bsky drafts send <id>` to resume from where it left off.
+
+## How do I manage drafts?
+
+Drafts are created automatically on network failure or with `--draft`:
+
+```bash
+bsky drafts list          # list all drafts
+bsky drafts show <id>     # view a draft
+bsky drafts send <id>     # publish a draft
+bsky drafts delete <id>   # remove a draft
+```
+
+Network drafts are offered for automatic sync next time you're online.
+
 ## Something isn't working. How do I debug?
 
 Add `--verbose` to see detailed output:
