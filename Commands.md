@@ -18,7 +18,7 @@ For the full command reference with examples, see the [documentation site](https
 
 ## Threads
 
-The `create-thread` command splits long text into a thread at sentence boundaries.
+The `create-thread` command splits long text into a thread at sentence boundaries, or at manual split markers.
 
 ```bash
 bsky create-thread "Your long text..."
@@ -28,8 +28,25 @@ bsky create-thread "Text..." --draft           # save without posting
 bsky create-thread "Text..." --no-preview      # skip interactive preview
 ```
 
-Features:
-- Splits at sentence > clause > word boundaries
+### Manual split markers
+
+Use `///` to control exactly where posts are split:
+
+```bash
+bsky create-thread "First post /// Second post /// Third post"
+```
+
+Use `--split-on` to choose a custom delimiter:
+
+```bash
+bsky create-thread "Part A --- Part B" --split-on "---"
+```
+
+Each segment is trimmed and validated against the 300-grapheme limit. Empty segments are discarded.
+
+### Features
+- Automatic splitting at sentence > clause > word boundaries
+- Manual splitting with `///` markers (or custom via `--split-on`)
 - Interactive preview with edit/delete/confirm
 - Partial failure recovery (remaining posts saved as draft)
 - Media distribution across posts
