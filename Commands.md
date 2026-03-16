@@ -9,7 +9,7 @@ For the full command reference with examples, see the [documentation site](https
 | **Feed** | `timeline` / `tl`, `stream`, `thread` |
 | **Posting** | `post`, `reply`, `quote`, `create-thread`, `delete` |
 | **Drafts** | `drafts list` / `ls`, `drafts show`, `drafts send`, `drafts delete` / `rm` |
-| **Engagement** | `like`, `likes`, `repost`, `reposts` |
+| **Engagement** | `like`, `unlike`, `likes`, `repost`, `remove-repost` / `unrepost`, `reposts` |
 | **Bookmarks** | `bookmarks create`, `bookmarks delete`, `bookmarks get` |
 | **Social** | `follow`, `unfollow`, `follows`, `followers`, `block`, `unblock`, `blocks`, `mute` |
 | **Discovery** | `search`, `search-users` |
@@ -61,6 +61,18 @@ bsky drafts show <id>
 bsky drafts send <id>
 bsky drafts delete <id>
 ```
+
+## Data storage
+
+Session tokens are stored in platform-appropriate locations (never passwords):
+
+| Platform | Default path |
+|----------|-------------|
+| **macOS** | `~/Library/Application Support/bsky-cli/` |
+| **Linux** | `~/.config/bsky-cli/` |
+| **Windows** | `%APPDATA%\bsky-cli\` |
+
+Set `$XDG_CONFIG_HOME` to override on any platform. All session files use `0o600` permissions. OS keychain (macOS Keychain, GNOME Keyring, Windows Credential Manager) is used where available, with filesystem fallback.
 
 ## Global flags
 
