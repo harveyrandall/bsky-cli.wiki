@@ -9,6 +9,7 @@ For the full command reference with examples, see the [documentation site](https
 | **Feed** | `timeline` / `tl`, `stream`, `thread` |
 | **Posting** | `post`, `reply`, `quote`, `create-thread`, `delete` |
 | **Drafts** | `drafts list` / `ls`, `drafts show`, `drafts send`, `drafts delete` / `rm` |
+| **Scheduling** | `schedule post`, `schedule list` / `ls`, `schedule edit`, `schedule delete` / `rm`, `schedule run`, `schedule watch`, `schedule enable`, `schedule disable`, `schedule status`, `schedule uninstall` |
 | **Engagement** | `like`, `unlike`, `likes`, `repost`, `remove-repost` / `unrepost`, `reposts` |
 | **Bookmarks** | `bookmarks create`, `bookmarks delete`, `bookmarks get` |
 | **Social** | `follow`, `unfollow`, `follows`, `followers`, `block`, `unblock`, `blocks`, `mute` |
@@ -61,6 +62,48 @@ bsky drafts show <id>
 bsky drafts send <id>
 bsky drafts delete <id>
 ```
+
+## Scheduled Posts
+
+Schedule posts for future publication with optional recurring support.
+
+```bash
+bsky schedule post "Hello world!"                          # schedule a one-shot post
+bsky schedule post "Daily update" --repeat daily --times 5  # recurring (5 times)
+bsky schedule post "Good morning!" --repeat daily           # recurring (forever)
+bsky schedule list                                          # list upcoming posts
+bsky schedule edit 1                                        # edit post #1
+bsky schedule delete 1                                      # delete post #1
+```
+
+### Automation
+
+Two ways to automate posting:
+
+```bash
+bsky schedule enable              # OS-level background scheduler (crontab/launchd/schtasks)
+bsky schedule watch               # foreground watcher (stays open, Ctrl+C to stop)
+```
+
+Manage the background scheduler:
+
+```bash
+bsky schedule status              # check if enabled/disabled/not installed
+bsky schedule disable             # pause (preserves config)
+bsky schedule uninstall           # fully remove
+```
+
+### Recurrence frequencies
+
+| Frequency | Interval |
+|-----------|----------|
+| `hourly` | Every hour |
+| `daily` | Every day |
+| `fortnightly` | Every 2 weeks |
+| `monthly` | Every month |
+| `annually` | Every year |
+
+Omit `--times` for infinite repeat (until manually deleted).
 
 ## Data storage
 
