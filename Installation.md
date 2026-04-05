@@ -14,7 +14,7 @@ bun add -g bsky-cli
 ## Homebrew (macOS / Linux)
 
 ```bash
-brew install harveyrandall/bsky-cli
+brew install harveyrandall/tools/bsky-cli
 ```
 
 ## Standalone binary
